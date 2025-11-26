@@ -154,7 +154,7 @@ h2, ._h2 {
   font-size: 16px;
   line-height: 130%;
   background-color: rgba(255, 87, 34, 0.15);
-  color: #FF5722;
+  color: var(--red);
   transition: 0.3s ease;
 }
 ._orangeBtn span{
@@ -298,9 +298,26 @@ h2, ._h2 {
   color: #fff;
 }
 
+/* COLORS */
+._c-piruz {
+  color: var(--piruz);
+}
+._c-red{
+  color: var(--red);
+}
+
 /* FONTS */
+._regular{
+  font-weight: 400;
+}
+._medium{
+  font-weight: 500;
+}
 ._semibold{
   font-weight: 600;
+}
+._extrabold{
+  font-weight: 800;
 }
 
 /* TABLE */
@@ -383,12 +400,12 @@ h2, ._h2 {
   line-height: 130%;
   letter-spacing: -0.005em;
   font-feature-settings: 'pnum' on, 'lnum' on;
-  color: #FF5722;
+  color: var(--red);
   display: inline-block;
   text-align: center;
   background-color: rgba(255, 86, 34, 0.10);
   border-radius: 8px;
-  border: solid 1px #FF5722;
+  border: solid 1px var(--red);
   padding: 4px 12px 2px 12px;
 }
 ._table .tooltip{

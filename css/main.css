@@ -31,6 +31,7 @@
   --txt-color: #464646;
   --dark: #0F161E;
   --piruz: rgba(0, 173, 181, 1);
+  --red: #FF5722;
   --body-bg: #F7F8FA;
 }
 
@@ -1112,7 +1113,7 @@ font-weight: 600;
 font-size: 16px;
 line-height: 130%;
 text-align: center;
-letter-spacing: -0.005em;
+
 color: #464646;
 width: 100%;
 height: 100%;
@@ -1168,46 +1169,252 @@ justify-content: center;
   }
 }
 
-/* calculaaor  */
-.calcSelect-item__wrap{
+/* calculator  */
+.sc-calc{
+  position: relative;
+}
+.calc-lent,
+.calc-stanok{
+  z-index: -1;
+  position: absolute;
+}
+.calc-lent{
+  bottom: 0;
+  left: 0;
+}
+.calc-stanok{
+  top: 0;
+  right: 0;
+  max-width: 263px;
+}
+.calc-select__holder {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 130%;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.calc-select__holder .icon{
+  top: 4px;
+  position: relative;
+}
+.calc-select__item{
+  padding: 16px;
+  background-color: #F7F8FA;
+  border-radius: 12px;
+}
+.calc-price__wrap{
+  margin-top: 32px;
   display: none;
-}
-.calcSelect-item._toggled .calcSelect-item__wrap{
-  display: block;
-}
-.calcSelect-item__suboptions{
-  display: none;
-}
-.calcSelect-item__suboptions._active{
-  display: block;
-}
-
-.calcSelect-item__btn{
   width: 100%;
-  height: 66px;
+  border: 1px solid transparent;
+  border-image: repeating-linear-gradient(
+      to right,
+      #D4D4D4 0 14px,     
+      transparent 14px 20px  
+  ) 1;
+  border-left: none;
+  border-right: none;
 }
-.calcSelect-item__options, .calcSelect-item__suboptions{
-  background-color: #fff;
-  border: solid 1px #EBEBEB;
-  margin: 10px 0;
-  padding: 5px;
-  font-size: 20px;
+.calc-price__wrap._visible{
+  display: flex;
 }
-.calcSelect-item__option, 
-.calcSelect-item__suboption{
+.calc-price__left{
+  min-width: 224px;
+  flex-shrink: 0;
+  padding-right: 90px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+  border-right: 1px solid transparent;
+  border-image: repeating-linear-gradient(
+      to top,
+      #D4D4D4 0 10px,     
+      transparent 10px 15px  
+  ) 1;
+}
+.calc-price__right{
+  padding-left: 90px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+.calc-price__holder{
+font-weight: 600;
+font-size: 24px;
+line-height: 130%;
+margin-bottom: 4px;
+}
+.calc-btn{
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+.calc-price__wrap p{
+font-weight: 500;
+margin-bottom: 0;
+font-size: 16px;
+line-height: 130%;
+}
+.calc-price__wrap p span,
+.calc-price__wrap p a{
+font-weight: 600;
+font-size: 24px;
+line-height: 130%;
+color: var(--red);
+}
+.calc-price__wrap p a:hover{
+  color: var(--txt-color);
+}
+._select-item{
+  width: 100%;
+  font-family: "Raleway";
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 130%;
+  position: relative;
+  z-index: 2;
+}
+._select-item__btn{
+  width: 100%;
+  font-family: "Raleway";
+  font-size: 16px;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  color: rgba(70, 70, 70, 0.801);
+  border-radius: 8px;
+  min-height: 60px;
+  position: relative;
   cursor: pointer;
+  text-align: left;
+  transition: 0.3s;
+  padding-left: 16px;
+  padding-right: 50px;
 }
-.calcSelect-item__option:hover, 
-.calcSelect-item__suboption:hover{
-  opacity: 0.6;
+._select-item._toggled{
+  z-index: 3;
 }
-.calcSelect-item__issue{
+._select-item._toggled ._select-item__btn,
+._select-item__btn:hover{
+  border-color: var(--piruz);
+}
+._select-item._toggled ._select-item__btn .icon{
+  transform: rotate(90deg);
+}
+._select-item__btn .icon{
+  position: absolute;
+  top: 0;
+  right:16px;
+  bottom: 0;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+._select-item__wrap{
+  display: none;
+  position: absolute;
+  width: 100%;
+}
+._select-item__options,
+._select-item__suboptions,
+#_select-item__option-list{
+  padding: 8px 16px;
+  background: #FFFFFF;
+  border: 1px solid #DDDDDD;
+  border-radius: 12px;
+  margin-top: 8px;
+  max-height: 450px;
+  overflow: auto;
+}
+._select-item._toggled ._select-item__wrap{
+  display: block;
+}
+._select-item__option,
+._select-item__suboption,
+._select-item__issue{
+  padding: 11px 16px;
+  border-radius: 4px;
+  position: relative;
   cursor: pointer;
+  margin: 1px 0;
+  border: solid 1px transparent;
+  transition: 0.3s;
 }
-.calcSelect-item__option._selected,
-.calcSelect-item__suboption._selected,
-.calcSelect-item__issue._selected{
-  color: red;
+._select-item__option._selected,
+._select-item__suboption._selected,
+._select-item__issue._selected,
+._select-item__option:hover,
+._select-item__issue:hover,
+._select-item__suboption:hover{
+  color: var(--piruz);
+  border-color: var(--piruz);
+  background-color: rgba(0, 172, 181, 0.10);
+}
+._select-item__option._selected:before{
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 0;
+  top: 0;
+  margin: auto;
+  width: 10px;
+  height: 10px;
+  border: solid 2px var(--piruz);
+  transform: rotate(45deg);
+  border-left: none;
+  border-bottom: none;
+}
+._select-item__suboptions{
+  display: none;
+}
+._select-item__suboptions._active{
+  display: block;
+}
+@media (max-width: 991px) {
+  .calc-stanok{
+    max-width: 180px;
+  }
+  .calc-lent {
+    left: -110px;
+  }
+  ._select-item__options, ._select-item__suboptions, #_select-item__option-list{
+    max-height: 250px;
+  }
+}
+@media (max-width: 767px) {
+  .calc-select__holder {
+    font-size: 16px;
+  }
+  .calc-select__holder .icon {
+    top: 0px;
+    font-size: 20px;
+  }
+  .calc-btn{
+    margin-top: 24px;
+    width: 100%;
+  }
+  .calc-price__wrap{
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .calc-price__left{
+    min-width: auto;
+    width: 100%;
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid transparent;
+    border-image: repeating-linear-gradient(to right, #D4D4D4 0 10px, transparent 10px 15px) 1;
+  }
+  .calc-price__right{
+    padding-left: 0;
+    width: 100%;
+  }
+  ._select-item,
+  ._select-item__btn{
+    font-size: 14px;
+  }
 }
 
 /* pricelist */
@@ -1219,7 +1426,7 @@ justify-content: center;
   font-weight: 400;
   font-size: 16px;
   line-height: 130%;
-  letter-spacing: -0.005em;
+  
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
@@ -1244,11 +1451,12 @@ justify-content: center;
   font-weight: 400;
   font-size: 24px;
   line-height: 130%;
-  letter-spacing: -0.005em;
+  
   margin-bottom: 52px;
 }
 .pricelist-action{
   margin-top: 32px;
+  margin-bottom: 2px;
 }
 .pricelist-action__txt{
   display: inline-block;

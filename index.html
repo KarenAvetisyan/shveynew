@@ -943,40 +943,61 @@
         <img class="sc-bg" loading="lazy" src="img/custombg.webp" alt="bg">
         <div class="_container">
             <div class="_title-wrap">
-                <h2><span>Онлайн-калькулятор</span><br> стоимости ремонта:</h2>
-                <p class="_title-subtxt _pb-sm-0">Недорогой ремонт швейных машин в Москве и МО. "Швейный лекарь": опытные мастера, гарантия качества, профессиональная диагностика. Ремонтируем все марки (бытовые и промышленные). Стоимость замены зависит от сложности и запчасти. Цены от 200 руб.</p>
+                <h2 class="calc-title _regular"><span class="_c-piruz _extrabold">Онлайн-калькулятор</span><br> стоимости ремонта:</h2>
             </div>
             <div class="_row">
                 <div class="_cl-l-6">
-                    <!-- select with 2 double option list -->
-                    <p></p>
-
-                    <p>Выберите тип швейной машины</p>
-                    <div class="calcSelect-item">
-                        <button class="calcSelect-item__btn">
-                            <span class="calcSelect-item__selected1" data-from-selectedOption></span>
-                            /
-                            <span class="calcSelect-item__selected2" data-from-selectedSuboption></span>
-                        </button>
-                        <div class="calcSelect-item__wrap">
-                             <ul class="calcSelect-item__options">
-                                <li class='calcSelect-item__option _selected' data-target-option="_opt-bitovaya">Бытовая</li>
-                                <li class='calcSelect-item__option' data-target-option="_opt-promish">Промышленная</li>
-                            </ul>
+                    <div class="calc-select__item">
+                        <p class="calc-select__holder"><i class="icon icon-koverlock _c-piruz"></i>Выберите тип швейной машины</p>
+                        <div class="_select-item">
+                            <button class="_select-item__btn">
+                                <span class="_select-item__selected1" data-from-selectedOption></span>
+                                |
+                                <span class="_select-item__selected2" data-from-selectedSuboption></span>
+                                <i class="icon icon-caret-right"></i>
+                            </button>
+                            <div class="_select-item__wrap js-calcOptions__wrap">
+                                <ul class="_select-item__options">
+                                    <li class='_select-item__option _selected' data-target-option="_opt-bitovaya">Бытовая</li>
+                                    <li class='_select-item__option' data-target-option="_opt-promish">Промышленная</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="_cl-l-6">
-                    <p></p>
-                    <p>Выберите неисправность:</p>
-                        <ul class="calcSelect-item__option-list"></ul>
+                    <div class="calc-select__item">
+                        <p class="calc-select__holder"><i class="icon icon-exc"></i>Выберите тип швейной машины</p>
+                        <div class="_select-item">
+                            <button class="_select-item__btn"><span class="js-issue-selected"></span><i class="icon icon-caret-right"></i></button>
+                            <div class="_select-item__wrap">
+                                <ul id="_select-item__option-list"></ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <p></p>
-                <p id="price"></p>
-                <p></p>
-                <button class="calc-price">Рассчитать</button>
+                <div class="_cl">
+                    <div class="calc-price__wrap js-calc-price-wrap">
+                        <div class="calc-price__left">
+                            <div class="calc-price__holder">Стоимость*</div>
+                            <p id="calcPrice"></p>
+                        </div>
+                        <div class="calc-price__right">
+                            <div class="calc-price__holder">Вызов мастера:</div>
+                            <p><a class="_c-red" href="tel:+74952900312">+7 495 290-03-12</a></p>
+                        </div>
+                    </div>
+                    <button class="calc-btn _piruzBtn js-calcPrice__btn"><span>Рассчитать стоимость</span></button>
+                    <div class="_row">
+                        <div class="_cl">
+                            <p>*возможная минимальная цена, точную стоимость ремонта уточняйте.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+        <img class="calc-lent _d-mn-m" loading="lazy" src="img/lent.webp" alt="lenta">
+        <img class="calc-stanok _d-mn-m" loading="lazy" src="img/stanok.webp" alt="stanok">
     </section>
     <!-- Цены на ремонт швейных машин  -->
     <section class="sc-pricelist _py">

@@ -256,24 +256,24 @@ const mainOptions = {
 let selects = [];
 
 document.addEventListener("DOMContentLoaded", () => {
-  selects = [...document.querySelectorAll(".calcSelect-item")];
+  selects = [...document.querySelectorAll("._select-item")];
 
   selects.forEach(select => {
     const selectedOptionSpan = select.querySelector("[data-from-selectedOption]");
     const selectedSuboptionSpan = select.querySelector("[data-from-selectedSuboption]");
-    const wrap = select.querySelector(".calcSelect-item__wrap");
-
-    wrap.querySelectorAll(".calcSelect-item__suboptions").forEach(n => n.remove());
+    const wrap = select.querySelector(".js-calcOptions__wrap");
+    if (!wrap) return;
+    wrap.querySelectorAll("._select-item__suboptions").forEach(n => n.remove());
 
     Object.keys(mainOptions).forEach(key => {
       const ul = document.createElement("ul");
-      ul.classList.add("calcSelect-item__suboptions");
+      ul.classList.add("_select-item__suboptions");
       ul.dataset.optionList = key;
       if (key === "_opt-bitovaya") ul.classList.add("_active");
 
       (mainOptions[key] || []).forEach((obj, i) => {
         const li = document.createElement("li");
-        li.classList.add("calcSelect-item__suboption");
+        li.classList.add("_select-item__suboption");
         if (i === 0 && key === "_opt-bitovaya") li.classList.add("_selected");
         li.textContent = obj.opt;
         ul.appendChild(li);
@@ -282,12 +282,12 @@ document.addEventListener("DOMContentLoaded", () => {
       wrap.appendChild(ul);
     });
 
-    const mainSelected = select.querySelector(".calcSelect-item__option._selected");
+    const mainSelected = select.querySelector("._select-item__option._selected");
     if (mainSelected) selectedOptionSpan.textContent = mainSelected.textContent;
 
     const subSelected =
-      select.querySelector(".calcSelect-item__suboption._selected") ||
-      select.querySelector(".calcSelect-item__suboption");
+      select.querySelector("._select-item__suboption._selected") ||
+      select.querySelector("._select-item__suboption");
 
     if (subSelected) selectedSuboptionSpan.textContent = subSelected.textContent;
 
@@ -300,8 +300,18 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener("click", e => {
+  // Remove _visible if any option or issue changed
+  const optionChanged =
+    e.target.closest("._select-item__option") ||
+    e.target.closest("._select-item__suboption") ||
+    e.target.closest("._select-item__issue");
+
+  if (optionChanged) {
+    const wrap = document.querySelector(".js-calc-price-wrap");
+    if (wrap) wrap.classList.remove("_visible");
+  }
   selects.forEach(select => {
-    const btn = select.querySelector(".calcSelect-item__btn");
+    const btn = select.querySelector("._select-item__btn");
     const selectedOptionSpan = select.querySelector("[data-from-selectedOption]");
     const selectedSuboptionSpan = select.querySelector("[data-from-selectedSuboption]");
 
@@ -310,21 +320,21 @@ document.addEventListener("click", e => {
       return;
     }
 
-    const mainOption = e.target.closest(".calcSelect-item__option");
+    const mainOption = e.target.closest("._select-item__option");
     if (mainOption && select.contains(mainOption)) {
       const target = mainOption.dataset.targetOption;
 
-      select.querySelectorAll(".calcSelect-item__option").forEach(o => o.classList.remove("_selected"));
+      select.querySelectorAll("._select-item__option").forEach(o => o.classList.remove("_selected"));
       mainOption.classList.add("_selected");
       selectedOptionSpan.textContent = mainOption.textContent;
 
-      select.querySelectorAll(".calcSelect-item__suboptions").forEach(list => {
+      select.querySelectorAll("._select-item__suboptions").forEach(list => {
         const active = list.dataset.optionList === target;
         list.classList.toggle("_active", active);
 
         if (active) {
-          const first = list.querySelector(".calcSelect-item__suboption");
-          list.querySelectorAll(".calcSelect-item__suboption").forEach(s => s.classList.remove("_selected"));
+          const first = list.querySelector("._select-item__suboption");
+          list.querySelectorAll("._select-item__suboption").forEach(s => s.classList.remove("_selected"));
           if (first) {
             first.classList.add("_selected");
             selectedSuboptionSpan.textContent = first.textContent;
@@ -336,9 +346,9 @@ document.addEventListener("click", e => {
       return;
     }
 
-    const subOption = e.target.closest(".calcSelect-item__suboption");
+    const subOption = e.target.closest("._select-item__suboption");
     if (subOption && select.contains(subOption)) {
-      select.querySelectorAll(".calcSelect-item__suboption").forEach(o => o.classList.remove("_selected"));
+      select.querySelectorAll("._select-item__suboption").forEach(o => o.classList.remove("_selected"));
       subOption.classList.add("_selected");
       selectedSuboptionSpan.textContent = subOption.textContent;
 
@@ -350,30 +360,39 @@ document.addEventListener("click", e => {
   });
 
   // Select issue on click
-  const issue = e.target.closest(".calcSelect-item__issue");
+  const issue = e.target.closest("._select-item__issue");
   if (issue) {
-    document.querySelectorAll(".calcSelect-item__issue").forEach(i => i.classList.remove("_selected"));
+    document.querySelectorAll("._select-item__issue").forEach(i => i.classList.remove("_selected"));
     issue.classList.add("_selected");
+
+    // --- UPDATE issue button on selecting issue ---
+    const btnIssue = document.querySelector(".js-issue-selected");
+    if (btnIssue) btnIssue.textContent = issue.textContent;
+
     return;
   }
   // Update price on button click ONLY
-  const btnPrice = e.target.closest(".calc-price");
-  if (btnPrice) {
-    const selectedIssue = document.querySelector(".calcSelect-item__issue._selected");
-    const priceElement = document.getElementById("price");
-    // priceElement.textContent = selectedIssue ? selectedIssue.dataset.price : "";
-    priceElement.innerHTML = selectedIssue ? selectedIssue.dataset.price : "";
-  }
+  const btnPrice = e.target.closest(".js-calcPrice__btn");
+    if (btnPrice) {
+      const selectedIssue = document.querySelector("._select-item__issue._selected");
+      const priceElement = document.getElementById("calcPrice");
+      priceElement.innerHTML = selectedIssue ? selectedIssue.dataset.price : "";
+
+      // SHOW price block
+      const wrap = document.querySelector(".js-calc-price-wrap");
+      if (wrap) wrap.classList.add("_visible");
+    }
+
 });
 function renderGlobalIssuesFor(select, subOptionEl, mainOptions) {
-  const activeMain = select.querySelector(".calcSelect-item__option._selected");
+  const activeMain = select.querySelector("._select-item__option._selected");
   if (!activeMain) return;
 
   const mainKey = activeMain.dataset.targetOption;
   const mainData = mainOptions[mainKey] || [];
 
   const subItems = [
-    ...select.querySelectorAll(`.calcSelect-item__suboptions[data-option-list="${mainKey}"] .calcSelect-item__suboption`)
+    ...select.querySelectorAll(`._select-item__suboptions[data-option-list="${mainKey}"] ._select-item__suboption`)
   ];
   const subIndex = subItems.indexOf(subOptionEl);
   if (subIndex === -1) return;
@@ -381,19 +400,28 @@ function renderGlobalIssuesFor(select, subOptionEl, mainOptions) {
   const optObj = mainData[subIndex];
   const issues = optObj?.optDetails || [];
 
-  const list = document.querySelector(".calcSelect-item__option-list");
+  const list = document.querySelector("#_select-item__option-list");
+  const issueSelected = document.querySelector(".js-issue-selected");
   if (!list) return;
 
   list.innerHTML = "";
   issues.forEach((item, i) => {
     const li = document.createElement("li");
-    li.classList.add("calcSelect-item__issue");
+    li.classList.add("_select-item__issue");
     li.textContent = item.issue;
     li.dataset.price = item.price;
     if (i === 0) li.classList.add("_selected");
     list.appendChild(li);
   });
 
-  const priceElement = document.getElementById("price");
+  // update price
+  const priceElement = document.getElementById("calcPrice");
   if (priceElement) priceElement.textContent = "";
+
+  // --- NEW: update issue button ---
+  const btnIssue = document.querySelector(".js-issue-selected");
+  if (btnIssue && issues.length > 0) {
+    btnIssue.textContent = issues[0].issue;
+  }
 }
+
